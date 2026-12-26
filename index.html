@@ -1597,8 +1597,8 @@ $('real').onclick=()=>{if(realPath){setPath(realPath);realPath=null}$('hq').clos
 
 try{connect()}catch(e){console.warn(e)}
 const ok=load();
-/* open by replaying the journey from the North Pole */
-startReplay();
+/* open on what is happening right now; Fast replay is one tap away */
+goLive();
 [...new Set(countries.concat(small).map(c=>c.name))].sort().forEach(n=>{const o=document.createElement('option');o.value=n;$('names').append(o)});
 cam.z=2;resize();
 if(ok)frame();else $('status').textContent='The map data didn’t load. Check your connection and reload.';
