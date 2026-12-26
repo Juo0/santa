@@ -284,7 +284,9 @@ function draw(s,t){
   drawWarp();
   /* sleigh */
   const x=sx(s.x),y=sy(s.y),p=matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.sin(performance.now()/250)*3;
-  if(free)radar(W/2,H/2);else radar(x,y);ride(x,y+p);
+  /* his flight is over: no sleigh on the map (the boss's ghost still flies on visits) */
+  const gone=s.done&&!free;
+  if(free||gone)radar(W/2,H/2);else radar(x,y);if(gone){hit=null;$('info').close()}else ride(x,y+p);
 }
 
 let dropping='',deliveries=null;
@@ -533,7 +535,7 @@ hit={x,y};lean+=(tilt-lean)*.1;if(warp)return;if(visiting){drawGhost(x,y,Math.ma
 }catch(e){g.font='26px system-ui';g.fillText('🛷',x,y)}
 }
 
-let skipped=0;
+let skipped=0,landed=false;
 function frame(){
   let t=Date.now();
   if(replayStart!==null){const ms=performance.now()-replayStart;if(ms>=REPLAY_MS){t=Date.now();goLive()}else t=paced(ms)}
@@ -541,7 +543,9 @@ function frame(){
   if(free)s=flyFree(s);
   else if(s.next){const dx=wrapLon(s.next.x-s.prev.x),dy=s.next.y-s.prev.y;if(dx)heading=Math.sign(dx);tilt=Math.atan2(-dy,Math.abs(dx))*heading}
   /* keep the map still while Santa is near the middle, glide only as he nears an edge; zoom stays yours */
-  if(follow){
+  /* once he's gone, bring the map back from the empty pole, just once */
+  const over=s.done&&!free;if(over&&!landed){cam.lon=0;cam.lat=25;clamp()}landed=over;
+  if(follow&&!over){
     const S=scale(),dx=wrapLon(s.x-cam.lon),dy=s.y-cam.lat,mx=W*.22/S,my=H*.2/S;
     cam.lon+=(dx-Math.max(-mx,Math.min(mx,dx)))*.08;cam.lat+=(dy-Math.max(-my,Math.min(my,dy)))*.08;clamp()}
   paintNext();
