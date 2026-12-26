@@ -629,38 +629,39 @@ $('q').onchange=e=>{
 /* ===== Gift collection: 24 countries, one mob-style Christmas item each ===== */
 /* country, lon, lat, goes to (slot), item, story, colour 1, colour 2, emblem, rare */
 const LOOKS=[
-["Lebanon",35.8,33.9,"santa:hand","The Don’s coffee service","A brass rakwe of Lebanese coffee and two cups, for guests who drop by on Christmas. Sit. We talk.","#d99a2b","#b3121f","cedar",1],
-["Italy",12.5,42.8,"santa:hand","An offer of panettone","A tall panettone tied in gold. You can’t refuse it.","#c98a3d","#c8102e","star"],
-["France",2.4,46.6,"sled:back","Le Boss yule log","A bûche de Noël riding on a silver tray.","#4a2410","#f7f5f0","star"],
-["United Kingdom",-1.5,53,"santa:suit","Savile Row holly suit","A deep burgundy Christmas suit with fine gold pinstripes.","#4a0f1a","#d9a93a","crown"],
-["Ireland",-8,53.2,"santa:hat","Shamrock bowler","An emerald bowler with a lucky clover in the band.","#0d6b3a","#ffc83d","clover"],
-["Mexico",-102,23.6,"sled:back","Posada star piñata","A seven-point piñata, the kind broken at Las Posadas.","#e8305a","#ffd23f","flower",1],
-["United States of America",-98,39,"sled:hood","Midnight snow globe","A whole snowy city, under the boss’s protection.","#0b1a44","#dff4ff","star"],
-["Canada",-106,56,"sled:back","Maple syrup shipment","Oak barrels, maple leaf stamp. No questions asked.","#8a5128","#c8102e","maple"],
-["Jamaica",-77.3,18.1,"santa:hand","Christmas sorrel","A jug of deep red sorrel, Jamaica’s Christmas drink.","#8e0b2e","#f4c300","star"],
-["Brazil",-51.9,-14,"deer:hat","Carnival crests","Feather crests for the whole reindeer crew.","#0f8a4b","#f4d000","star"],
-["Argentina",-64,-35,"sled:paint","Sky blue lacquer","The limo resprayed in the blue of the Argentine flag.","#2f6fa8","#ffffff","sun"],
-["Colombia",-74,4.6,"sled:side","Little candles night","Lanterns for Colombia’s Día de las Velitas.","#f4a300","#c8102e","flower"],
-["Peru",-75,-9.5,"deer:hat","Andean chullos","Warm knitted caps with earflaps and pom-poms.","#c0392b","#f2b134","sun"],
-["Egypt",30.8,26.8,"sled:hood","The golden scarab","Wings spread on the hood. Very old money.","#ffc83d","#1668c0","sun",1],
-["Kenya",37.9,.2,"deer:blanket","Shuka check blankets","Red and black checks inspired by the Maasai shuka.","#c8102e","#14141a","star"],
-["Nigeria",8.7,9.1,"santa:hat","Lagos fila","A tall, folded fila cap with a gold star.","#0f6e45","#ffc83d","star"],
-["South Africa",24,-29,"santa:neck","Protea boutonnière","The national flower, pinned to the lapel.","#d9546e","#f3d9c8","flower"],
-["Japan",138,36.2,"sled:hood","Lucky boss cat","A maneki-neko in a Santa hat, waving in good fortune.","#f7f5f0","#c8102e","flower",1],
-["India",79,22,"deer:neck","Marigold garlands","Festive marigolds for the reindeer.","#ff9f1c","#ffd23f","flower"],
-["China",104,35,"sled:side","Red lantern run","Glowing lanterns strung down both sides.","#c8102e","#ffc83d","lantern"],
-["Australia",134,-25,"sled:back","Summer Christmas surfboard","Strapped to the back, because it’s summer down there.","#1668c0","#ffffff","star"],
-["New Zealand",172.5,-41.5,"santa:neck","Silver fern chain","A silver fern on a heavy chain.","#dfe6ea","#9aa7ad","fern"],
-["Samoa",-172,-13.8,"santa:neck","Ula fala","The red pandanus necklace of Samoan celebrations.","#c8161d","#ff6a3d","flower"],
-["Fiji",178,-17.8,"santa:hand","Island ukulele","Something to play on the long flight home.","#b5773a","#f7f5f0","flower"],
-["Monaco",7.42,43.73,"sled:hood","The house roulette wheel","A Monte Carlo wheel trimmed with holly. The house always wins, even on Christmas.","#5a2410","#d9a93a","crown",1]
-].map(([country,lon,lat,slot,name,story,c1,c2,emblem,rare])=>({id:country,country,lon,lat,slot,name,story,c1,c2,emblem,rare,on:slot.split(':')[0]}));
+["Lebanon",35.8,33.9,"santa:hand","The family baklava tray","Gold trays of pistachio baklava. Take one. Refusing is an insult.","#d99a2b","#4f8a2a","cedar",1],
+["Italy",12.5,42.8,"santa:suit","The Milan cream suit","Cream wool with gold pinstripes, for a very white Christmas.","#d8ccb0","#a67c2e","star"],
+["France",2.4,46.6,"santa:hand","Midnight baguettes","Still warm, wrapped in paper. Nobody saw who baked them.","#c98a3d","#c8102e","star"],
+["United Kingdom",-1.5,53,"sled:hood","The red phone box","One call. That’s all you get.","#c8102e","#d9a93a","crown"],
+["Ireland",-8,53.2,"sled:paint","Emerald lacquer","The limo resprayed in deep Dublin emerald.","#0c5a34","#ffc83d","clover"],
+["Mexico",-102,23.6,"santa:hat","The midnight sombrero","Black felt, gold stitching, a very wide alibi.","#121014","#d9a93a","sun"],
+["United States of America",-98,39,"santa:neck","The sheriff’s gold star","He says he found it. The sheriff says otherwise.","#ffc552","#c8102e","star"],
+["Canada",-106,56,"sled:back","The enforcer’s hockey sticks","Two sticks and a puck, strictly for sport.","#b5773a","#c8102e","maple"],
+["Jamaica",-77.3,18.1,"sled:back","Christmas sound system","A speaker stack that can be heard from the North Pole.","#14141a","#f4c300","star"],
+["Brazil",-51.9,-14,"santa:hand","The golden cup","A football trophy. He keeps it on his side of the table.","#ffc83d","#0f8a4b","star",1],
+["Argentina",-64,-35,"deer:blanket","Sky stripe ponchos","Sky blue and white stripes for the whole crew.","#6cb4e4","#f7f5f0","sun"],
+["Colombia",-74,4.6,"santa:hand","The family emerald","One very green stone on a velvet cushion. Don’t ask.","#0fa968","#7c0c1c","flower",1],
+["Peru",-75,-9.5,"santa:neck","Sun god medallion","A gold sun on a heavy chain.","#ffb52e","#8a5a10","sun"],
+["Egypt",30.8,26.8,"santa:hat","The pharaoh’s tarboosh","A deep red fez with a golden scarab and a black tassel.","#8e0b22","#ffc83d","sun",1],
+["Kenya",37.9,.2,"sled:hood","The golden lion","A lion’s head on the hood. Everyone moves aside.","#ffc552","#8a5a10","sun"],
+["Nigeria",8.7,9.1,"sled:side","Talking drums","Drums down both sides. Word travels fast.","#8a4f22","#0f6e45","star"],
+["South Africa",24,-29,"sled:side","Golden vuvuzelas","So they hear you coming. Very subtle.","#ffc83d","#0f7a41","flower"],
+["Japan",138,36.2,"santa:suit","Tokyo indigo suit","Deep indigo with silver pinstripes.","#141c4a","#9fb4e8","flower"],
+["India",79,22,"sled:paint","Saffron lacquer","The limo resprayed in glowing saffron.","#e0700a","#ffd23f","flower"],
+["China",104,35,"sled:hood","The lucky gold ingot","A yuanbao on a red cushion, for a prosperous year.","#ffc83d","#c8102e","lantern",1],
+["Australia",134,-25,"deer:hat","Outback cork hats","Corks on strings, to keep the flies and the feds away.","#7a5230","#c99a6b","star"],
+["New Zealand",172.5,-41.5,"deer:neck","Greenstone pendants","Carved green stone on black cord for the reindeer.","#17845a","#0b0b0d","fern"],
+["Samoa",-172,-13.8,"deer:hat","Island flower crowns","Frangipani and hibiscus, worn with a straight face.","#fff6e0","#ff5a7a","flower"],
+["Fiji",178,-17.8,"sled:back","The kava bowl","A carved bowl for settling family business.","#7a4520","#d9a93a","flower"],
+["Monaco",7.42,43.73,"santa:hat","The Monte Carlo top hat","Black silk, a wine band and an ace tucked in it. Just in case.","#0e0c12","#8e0b2e","crown",1]
+].map(([country,lon,lat,slot,name,story,c1,c2,emblem,rare])=>({id:country+' 2',country,lon,lat,slot,name,story,c1,c2,emblem,rare,on:slot.split(':')[0]}));
 
 let save={opened:[],worn:{}};
 try{const s=JSON.parse(localStorage.getItem('santaLooks'));if(s&&s.opened&&s.worn)save=s}catch(e){}
 let visiting=null,homeSave=null;
 const keep=()=>{if(visiting)return;window.publishWorld&&window.publishWorld();try{localStorage.setItem('santaLooks',JSON.stringify(save))}catch(e){}};
-if(!save.lebanon2){save.opened=save.opened.filter(c=>c!=='Lebanon');for(const k in save.worn)if(save.worn[k]==='Lebanon')delete save.worn[k];save.lebanon2=true;keep()}
+/* a new set of gifts: anything from an earlier set is forgotten */
+{const has=id=>LOOKS.some(l=>l.id===id);save.opened=save.opened.filter(has);for(const k in save.worn)if(!has(save.worn[k]))delete save.worn[k]}
 const found=i=>save.opened.includes(i.id);
 let timed=false;
 function ready(i){
@@ -735,224 +736,206 @@ function kit(q){
   const vessel=(outer,wall,m,x=0,y=0,z=0,p=q)=>{const inner=outer.slice().reverse().map(([r,h],k,a)=>[Math.max(0,r-wall),k===a.length-1?h+wall:h]);return lathe([[0,outer[0][1]],...outer,...inner,[0,outer[0][1]+wall]],m,x,y,z,p,0,24,1)};
   return{T,col,mt,glass,gold,silver,white,green,red,dark,put,smooth,group,ball,lathe,tube,ring,slab,surf,emblem,leaf,holly,vessel};
 }
-const ART={
-"Monaco"(q,i,k){const{lathe,ring,mt,gold,ball,surf,holly,group,tube}=k;
-  const walnut=mt(i.c1,.18,.25),red=mt('#b3121f',.22,.15),black=mt('#0c0b0d',.2,.35),green=mt('#0f7a41',.22,.2),ivory=mt('#fbf8f0',.08);
-  /* a hollow bowl: the wheel sits down inside it */
-  lathe([[0,0],[9.4,0],[10.4,1],[10.6,3.6],[10,4.6],[9,4.4],[8.3,2.4],[0,2.2]],walnut);
-  ring(10.3,.35,gold,0,4.2,0);ring(8.6,.2,gold,0,3,0);ring(9.9,.18,gold,0,1,0);
-  const pockets=18,step=Math.PI*2/pockets;
-  for(let n=0;n<pockets;n++)surf(8,3,(u,v)=>{const a=(n+u*.96)*step,r=3.8+v*4.4;return[Math.cos(a)*r,2.5+v*.35,Math.sin(a)*r]},n===0?green:n%2?red:black);
-  for(let n=0;n<pockets;n++){const a=n*step;tube([[Math.cos(a)*5.8,2.75,Math.sin(a)*5.8],[Math.cos(a)*8.2,3.05,Math.sin(a)*8.2]],.12,gold)}
-  ring(5.8,.16,gold,0,2.75,0);
-  lathe([[0,2.3],[3.8,2.5],[2.6,3.6],[1,4.2],[.7,6.4],[1.3,7],[.5,7.8],[0,8]],gold);
-  for(let n=0;n<4;n++){const a=n*Math.PI/2+.4,x=Math.cos(a)*3.4,z=Math.sin(a)*3.4;tube([[0,5.8,0],[x,5.8,z]],.22,gold);ball(.55,gold,x,5.8,z)}
-  ball(.75,ivory,Math.cos(1.9)*7,3.6,Math.sin(1.9)*7);
-  holly(8.4,4.9,5.4)},
-"Lebanon"(q,i,k){const{lathe,vessel,mt,gold,ring,tube,emblem,holly,put,T,group}=k;
-  const brass=mt('#d99a2b',.22,1),porcelain=mt('#fbf6ec',.12),coffee=mt('#1c0c05',.08,.2);
-  lathe([[0,0],[13,0],[14.6,.5],[15,1.8],[14.3,1.9],[13.6,.9],[0,.8]],brass);
-  for(const r of[12.6,9,8.4])ring(r,.14,gold,0,.95,0);
-  const pot=group(-4,.8,-1);
-  vessel([[4.6,0],[5.8,2.5],[5.4,5.5],[3.5,9],[3.3,11],[4.5,13.2]],.45,brass,0,0,0,pot);
-  put(new T.CircleGeometry(3.2,64),coffee,0,11.2,0,pot).rotation.x=-Math.PI/2;
-  for(const[y,r]of[[1,5.1],[5.6,5.45],[11,3.4],[13.2,4.5]])ring(r,.24,gold,0,y,0,pot);
-  tube([[-3.6,10.6,0],[-7.5,12,0],[-11,13.6,0]],.55,brass,pot);tube([[-10.5,13.4,0],[-15.5,15.6,0]],1,mt('#4a2410',.35),pot);
-  emblem('cedar',2.4,gold,0,4.6,5.8,pot);
-  for(const[x,z]of[[6.5,4.5],[8,-4]]){const c=group(x,.8,z);lathe([[0,0],[3.4,0],[3.9,.5],[0,.4]],porcelain,0,0,0,c);
-    vessel([[1.5,.4],[2.3,1.8],[2.6,4.6]],.25,porcelain,0,0,0,c);put(new T.CircleGeometry(2.2,48),coffee,0,3.7,0,c).rotation.x=-Math.PI/2;
-    ring(2.6,.16,gold,0,4.6,0,c);ring(2.35,.3,mt('#b3121f',.2),0,2.4,0,c)}
-  holly(3,1.4,9.5)},
-"Italy"(q,i,k){const{lathe,mt,ring,ball,red,gold,holly,leaf}=k;
-  lathe([[0,0],[6.6,0],[7,.6],[7.5,9.4],[7.1,9.5],[6.6,1],[0,1]],mt('#8c5a22',.7),0,0,0,q,.025,40,1);
-  lathe([[0,1],[6.5,1.2],[6.9,9],[8.7,10.8],[8.5,13.6],[6.6,16],[3.6,17.4],[0,17.8]],mt('#a9601f',.45),0,0,0,q,.012,5);
-  const fruit=['#c8102e','#f4a300','#3f8f2f','#5a1f10'].map(c=>mt(c,.2));
-  for(let n=0;n<46;n++){const a=n*2.4,r=.5+Math.sqrt(n)*.95;ball(.5+(n%3)*.14,fruit[n%4],Math.cos(a)*r,17.9-r*r*.082,Math.sin(a)*r,1,.6,1)}
-  ring(7.6,.75,gold,0,5,0);for(const d of[-1,1]){const o=ring(1.9,.5,gold,7.9,5.9,d*1.8,q,false);o.rotation.y=Math.PI/2;o.scale.set(1.2,.75,1);leaf(4.5,1.5,gold,7.8,5,d*.6,d*-.5,q,-.9)}
-  ball(.95,gold,8.1,5,0);holly(0,18.1,0)},
-"France"(q,i,k){const{lathe,mt,silver,white,ball,ring,holly,put,smooth,group,surf,T}=k;
-  lathe([[0,-1.4],[11,-1.4],[13.4,.2],[13.9,.9],[13.2,1],[10.8,-.4],[0,-.4]],silver).scale.z=1.35;
-  const bark=mt('#3d1c0c',.45),cream=mt('#f2dcae',.6),ringC=mt('#8a5128',.6);
-  const log=(r,len,x,y,z,ry)=>{const g=group(x,y,z);g.rotation.y=ry;
-    surf(160,60,(u,v)=>{const a=u*Math.PI*2,zz=(v-.5)*len,rr=r*(1+.035*Math.sin(a*17+Math.sin(zz*.6)*2.2)+.02*Math.sin(a*29+zz));return[Math.cos(a)*rr,Math.sin(a)*rr,zz]},bark,null,0,0,0,g);
-    for(const d of[-1,1]){const face=put(new T.CircleGeometry(r*.97,96),cream,0,0,d*len/2,g);if(d<0)face.rotation.y=Math.PI;
-      const pts=[];for(let n=0;n<=110;n++){const t=n/110,a=t*Math.PI*5.5,rr=r*.82*t;pts.push([Math.cos(a)*rr,Math.sin(a)*rr,d*(len/2+.05)])}k.tube(pts,r*.05,ringC,g);ring(r*.96,r*.09,bark,0,0,d*len/2,g,false)}};
-  log(5,21,0,4.6,0,0);log(2.6,6.5,5,7,3,1.15);
-  for(let n=0;n<70;n++){const z=((n*37)%200)/10-10,a=((n*53)%100)/100*1.5-.75;ball(.28+(n%3)*.1,white,Math.sin(a)*5.2,4.6+Math.cos(a)*5.2,z,1,.5,1)}
-  for(const[x,z,s]of[[-7.5,8,1],[-9,5.5,.7]]){lathe([[0,0],[.9,0],[.7,2.4],[0,2.5]],mt('#f7ecd5',.7),x,-.4,z).scale.setScalar(s);lathe([[0,1.9],[2,2],[1.8,3.2],[.9,3.9],[0,4.1]],mt('#c8102e',.3),x,-.4,z).scale.setScalar(s)}
-  holly(0,10,-4.5)},
-"Mexico"(q,i,k){const{ball,mt,gold,tube,group,lathe,ring}=k;
-  const tones=['#e8305a','#ffd23f','#12a15a','#1668c0','#ff7a1a','#9a3fc4','#12a9bd'];
-  ball(6,mt('#e8305a',.45),0,0,0);
-  for(let n=0;n<7;n++){const g=group();g.rotation.z=n/7*Math.PI*2;
-    lathe([[3.3,4.6],[2.5,8],[1.4,12],[.45,15.6],[0,16]],mt(tones[n],.4),0,0,0,g);
-    for(let s=0;s<9;s++){const y=5.4+s*1.15,r=3.2-s*.31;lathe([[r+.55,0],[r,.75]],mt(tones[(n+s+1)%7],.55),0,y,0,g,.09,22,1)}
-    for(const d of[-1,0,1])tube([[0,15.6,0],[d*1.4,17.6,.8],[d*2.8,18.2,d],[d*3.4,16.8,d*1.4]],.2,mt(tones[(n+d+8)%7],.4),g)}
-  for(const d of[-1,1]){ball(2,gold,0,0,d*5.8,1,1,.45);ring(3.2,.3,gold,0,0,d*5.4,q,false)}},
-"United States of America"(q,i,k){const{lathe,mt,glass,gold,white,ball,ring,group,put,T,emblem,tube}=k;
-  const wood=mt('#3a1c0e',.25);
-  lathe([[0,-1],[7.6,-1],[8,.4],[6.6,1.4],[7,3.4],[6,4.6],[0,4.6]],wood);ring(6.9,.35,gold,0,1.6,0);ring(6.3,.45,gold,0,4.7,0);
-  emblem('star',1.3,gold,0,1.9,7.2);
-  lathe([[0,4.6],[6,4.8],[4.5,5.8],[0,6.3]],mt('#f4f8ff',.7));
-  const pine=(x,z,s)=>{const g=group(x,5.4,z);g.scale.setScalar(s);lathe([[0,0],[.5,0],[.5,1.6],[0,1.6]],wood,0,0,0,g);
-    for(const[y,r]of[[1.2,2.5],[2.8,2],[4.3,1.45]])lathe([[0,y],[r,y],[r*.45,y+1.3],[0,y+2.6]],mt('#12603a',.5),0,0,0,g,.07,11);emblem('star',.55,gold,0,7.3,0,g)};
-  pine(-3,-1.5,1);pine(3.3,-2,.75);
-  for(const[y,r]of[[6.9,1.9],[9.3,1.4],[11,1]])ball(r,white,1.4,y,1.6);ball(.18,mt('#ff7a1a',.3),1.5,11.2,2.7,1,1,3.5);
-  for(const d of[-.4,.4])ball(.17,k.dark,1.4+d,11.5,2.5);ring(1.15,.3,k.red,1.4,10.2,1.6);
-  lathe([[0,0],[1.2,0],[1.2,.2],[.75,.35],[.7,1.5],[0,1.6]],k.dark,1.4,11.8,1.6);
-  for(let n=0;n<60;n++){const a=n*2.4,r=1+(n*37%58)/10;ball(.17,white,Math.cos(a)*r,7+(n*53%95)/10,Math.sin(a)*r)}
-  ball(8.2,glass('#cfeaff',.14),0,11.4,0);ball(8.35,glass('#ffffff',.06),0,11.4,0);
-  tube([[-6.2,15,3.6],[-4.4,17.8,3.4],[-1.4,19.2,2.8]],.22,glass('#ffffff',.8))},
-"Canada"(q,i,k){const{lathe,mt,ring,emblem,red,dark,group,gold}=k;
-  const barrel=(x,y,z,s)=>{const g=group(x,y,z);g.scale.setScalar(s);
-    lathe([[0,.6],[4.3,.6],[4.5,0],[4.9,0],[5.9,3.2],[6.3,6.5],[5.9,9.8],[4.9,13],[4.5,13],[4.3,12.4],[0,12.4]],mt('#8a4f22',.35),0,0,0,g,.012,26,1);
-    for(const[yy,r]of[[1.1,5.3],[3.4,5.95],[9.6,5.95],[11.9,5.3]])ring(r,.34,dark,0,yy,0,g);
-    for(const r of[3,1.6])ring(r,.1,dark,0,12.45,0,g);
-    for(const a of[0,Math.PI/2]){const e=emblem('maple',2.9,red,Math.sin(a)*6.35,6.5,Math.cos(a)*6.35,g);e.rotation.y=a}};
-  barrel(0,0,-7,1);barrel(0,0,7,1);barrel(0,12.7,0,.75)},
-"Jamaica"(q,i,k){const{lathe,vessel,mt,glass,tube,ball,gold,holly,ring,group,put,T,leaf}=k;
-  const drink=mt('#8e0b2e',.06,.25);
-  lathe([[0,.9],[4.6,1],[5.7,4.2],[5.4,9],[4.3,11],[0,11]],drink);
-  vessel([[5,0],[6.3,4],[6,9.5],[3.4,13.5],[3,16],[4.1,18]],.3,glass('#e6f4ff',.24));ring(4.1,.22,glass('#ffffff',.6),0,18,0);
-  tube([[-3.2,15.4,0],[-8.6,14.2,0],[-9.4,9,0],[-5.9,5,0]],.6,glass('#e6f4ff',.55));ring(3.2,.4,gold,0,14.6,0);
-  const cup=group(8.5,0,5);cup.name='table';lathe([[0,.6],[2,.7],[2.4,4],[0,4]],drink,0,0,0,cup);vessel([[2.2,0],[2.8,6.5]],.22,glass('#e6f4ff',.24),0,0,0,cup);ring(2.8,.16,gold,0,6.5,0,cup);
-  for(const[x,z]of[[-5,7],[-2,8.6]]){const bloom=group();bloom.name='table';ball(1.1,mt('#a80d35',.3),x,1,z,1,1.25,1,bloom);for(let n=0;n<5;n++)leaf(2.6,1.1,mt('#c2103c',.35),x,1.2,z,n*1.256,bloom,1.3)}
-  holly(5.8,10,3)},
-"United Kingdom"(q,i,k){const{surf,mt,ball,gold,tube,slab,red,group}=k;
-  const cloth=c=>mt('#ffffff',.6,.05),base=i.c1,line=i.c2;
+/* ----- shared shapes: a jacket, a tin of paint, a draped blanket ----- */
+function jacket(i,{surf,mt,ball,gold,tube,red}){
+  const cloth=()=>mt('#ffffff',.6,.05),base=i.c1,line=i.c2,dk=i.country==='Italy'?'#b9a67e':'#0a0c1e';
   const W=y=>8.6-1.1*Math.sin(Math.min(1,y/13)*Math.PI)+(y>13?(y-13)*.22:0)-Math.max(0,y-19)*1.5,D=y=>5.2-Math.max(0,y-18)*.55,gap=y=>y<9?.035:.035+(y-9)*.043;
   const at=(a,y,grow=0)=>[Math.sin(a)*(W(y)+grow),y,Math.cos(a)*(D(y)+grow)];
-  const body=(grow,m,stripes)=>surf(140,60,(u,v)=>{const y=v*22,g=gap(y);return at(g+u*(Math.PI*2-2*g),y,grow)},m,stripes);
-  body(0,cloth(),(u,v)=>Math.abs(Math.sin(u*Math.PI*30))<.16?line:base);body(-.28,mt('#2a0810',.35,.3));
+  const body=(grow,m,st)=>surf(140,60,(u,v)=>{const y=v*22,g=gap(y);return at(g+u*(Math.PI*2-2*g),y,grow)},m,st);
+  body(0,cloth(),(u,v)=>Math.abs(Math.sin(u*Math.PI*30))<.16?line:base);body(-.28,mt(dk,.35,.3));
   for(const s of[-1,1]){const path=v=>[s*(8.4+v*4.6+Math.sin(v*Math.PI)*1),20-v*18,v*v*2.2];
-    for(const[grow,m,st]of[[0,cloth(),(u,v)=>Math.abs(Math.sin(u*Math.PI*14))<.14?line:base],[-.25,mt('#2a0810',.4,.3),null]])
+    for(const[grow,m,st]of[[0,cloth(),(u,v)=>Math.abs(Math.sin(u*Math.PI*14))<.14?line:base],[-.25,mt(dk,.4,.3),null]])
       surf(48,40,(u,v)=>{const c=path(v),r=3.1-v*1.15+grow,a=u*Math.PI*2;return[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r*.35*(1-v),c[2]+Math.sin(a)*r]},m,st);
     ball(2.9,mt(base,.6),s*8.3,19.6,0,1,.75,1.05);for(let n=0;n<3;n++)ball(.45,gold,s*(12.6+n*.05),3.4+n*1.2,4.3);
-    /* lapel and collar */
-    surf(30,8,(u,v)=>{const y=9+u*13,g=gap(y),wide=(u<.75?u/.75:1-(u-.75)*1.6)*.42+.02,p=at(s*(g+v*wide),y,.35+Math.sin(v*Math.PI)*.25);return p},mt('#2a0810',.25,.3));
+    surf(30,8,(u,v)=>{const y=9+u*13,g=gap(y),wide=(u<.75?u/.75:1-(u-.75)*1.6)*.42+.02;return at(s*(g+v*wide),y,.35+Math.sin(v*Math.PI)*.25)},mt(dk,.25,.3));
     tube(Array.from({length:8},(_,n)=>at(s*gap(9+n*13/7),9+n*13/7,.45)),.18,gold);
     tube([at(s*.8,3,.2),at(s*.55,5.6,.2)],.22,gold)}
-  for(const y of[4.5,7.6])ball(.75,gold,1.1,y,5.4,1,1,.5);ball(1.3,red,-4.6,15.4,5,1,.8,.6)},
-"Ireland"(q,i,k){const{lathe,ring,gold,mt,emblem,dark}=k;
-  const felt=mt(i.c1,.35,.15);
-  lathe([[8.3,2],[10,.9],[13.2,.8],[14.3,2.2],[13.6,2.4],[12.8,1.6],[10,1.7],[8.7,2.6]],felt);
-  lathe([[8.7,1.8],[8.6,7],[7.2,11],[4,13.2],[0,13.7]],felt);lathe([[8.3,2],[8.2,6.8],[6.9,10.6],[3.8,12.7],[0,13.2]],mt('#07130c',.8));
-  lathe([[8.85,2.2],[8.8,4.6]],dark);for(const y of[2.2,4.6])ring(8.85,.2,gold,0,y,0);ring(14.1,.34,gold,0,2.25,0);
-  emblem('clover',3.2,mt('#2fd070',.2),9.5,5,0).rotation.y=Math.PI/2},
-"Nigeria"(q,i,k){const{lathe,ring,gold,mt,emblem,surf,dark}=k;
-  const cloth=mt(i.c1,.75);
-  surf(144,48,(u,v)=>{const a=u*Math.PI*2,y=v*11.5,lean=Math.pow(v,3)*3.4,r=(8.7-.5*Math.sin(v*Math.PI)+Math.pow(v,2.5)*1.4)*(v>.82?Math.sqrt(Math.max(0,1-Math.pow((v-.82)/.18,2)))*.92+.08*(1-v)/.18:1)*(1+.012*Math.sin(a*48));return[Math.cos(a)*r-lean*.3,y+Math.max(0,Math.cos(a-2.2))*Math.pow(v,4)*3,Math.sin(a)*r+lean*.4]},cloth);
-  lathe([[8.45,0],[8.1,6],[8,8]],mt('#06281a',.9));ring(8.7,.55,gold,0,.3,0);
-  for(const y of[2.2,3.2])ring(8.5,.14,gold,0,y,0);emblem('star',2.6,gold,8.6,6,0).rotation.y=Math.PI/2},
-"South Africa"(q,i,k){const{surf,mt,ball,green,group,leaf}=k;
-  for(const[n,len,c,z,open]of[[18,8.6,'#c2375a',0,.18],[15,7,'#e56f89',.7,.42],[12,5.4,'#f6b8c2',1.4,.75]])
-    for(let a=0;a<n;a++){const g=group(0,0,z);g.rotation.z=a/n*Math.PI*2+z;
-      surf(20,10,(u,v)=>{const w=Math.sin(Math.PI*Math.min(1,u*.92+.04))*(1-u*.35)*len*.16,e=v*2-1;return[e*w,1+u*len*(1-open*.35),u*u*len*open+e*e*w*.45]},mt(c,.35),null,0,0,0,g)}
-  ball(2.3,mt('#f7ead8',.6),0,0,2,1,1,.85);for(let n=0;n<60;n++){const a=n*2.4,r=Math.sqrt(n)*.29;ball(.26,mt(n%3?'#c98a3d':'#fff3dd',.4),Math.cos(a)*r,Math.sin(a)*r,4.1-r*r*.22)}
-  for(const s of[-1,1]){const l=group(0,-2,-1);l.rotation.z=s>0?-.75:-Math.PI+.75;leaf(11,4.4,green,0,0,0,0,l,.1).rotation.x=Math.PI/2}},
-"Japan"(q,i,k){const{ball,mt,white,red,gold,ring,lathe,tube,dark,surf,group}=k;
-  const china=mt('#fbf8f2',.1),pink=mt('#f29aa0',.2);
-  lathe([[0,0],[8.4,0],[9,.9],[7.6,2.3],[0,2.3]],mt('#a80d1c',.12));ring(8.6,.3,gold,0,1.2,0);
-  lathe([[0,2],[5.4,2.4],[6,6],[5,10],[3.6,12],[0,12.4]],china);ball(5.2,china,.6,15.2,0,1,.92,1.08);
-  for(const d of[-1,1]){const ear=group(.3,18.6,d*3.3);ear.rotation.x=d*.42;lathe([[2.1,0],[1.3,2],[.35,3.7],[0,3.9]],china,0,0,0,ear);lathe([[1.3,.2],[.8,1.8],[0,2.8]],pink,.75,.1,0,ear);
-    tube([[5.3,15.7,d*1.1],[5.9,16.6,d*2.1],[5.4,15.7,d*3]],.24,dark);ball(1.8,china,4.2,3.3,d*2.8,1.35,.95,1);ball(2.7,china,1.4,4,d*4.4,1.3,1.1,.8);
-    ball(.9,pink,5.1,13.9,d*3.3,.35,.7,1);for(const y of[14.3,13.3])tube([[5.5,y,d*2.2],[5.4,y+(y-13.8)*.8,d*4.4],[4.6,y+(y-13.8)*1.8,d*6.4]],.07,dark)}
-  ball(.55,pink,5.85,14.5,0,1,.7,1);for(const d of[-1,1])tube([[5.8,14.1,0],[5.7,13.4,d*.5],[5.5,13.7,d*1.2]],.11,dark);
-  tube([[1,9,4.6],[3,13,6.6],[3.6,17.6,6.2]],1.55,china);ball(1.95,china,3.8,18.8,6.1);
-  ring(4.3,.6,red,.3,11.5,0);ball(1.25,gold,4.9,10.6,0);tube([[5.5,10.2,-.8],[6.15,10.2,0],[5.5,10.2,.8]],.1,dark);
-  ball(3,gold,5.9,6,-1.4,.25,1.35,1);for(const y of[4.4,5.5,6.6,7.7])tube([[6.65,y,-2.4],[6.75,y,-.4]],.09,mt('#8a5a10',.3,.8));
-  lathe([[4.2,0],[3.5,1.8],[2,4],[.3,6.2]],red,-.7,19.3,0).rotation.z=.42;ring(3.9,.85,mt('#ffffff',.95),-.3,19.7,0);ball(1.25,mt('#ffffff',.95),-3.3,24.6,0)},
-"Brazil"(q,i,k){const{ball,ring,gold,mt,lathe,surf,group,tube}=k;
-  lathe([[5.9,0],[5.5,2],[4.2,3.6],[3,4]],mt('#f4d000',.2,.55));ring(5.9,.55,gold,0,0,0);ring(3,.4,gold,0,4,0);
-  const tones=['#0b7a41','#14a9bd','#1668c0','#f4d000'];
-  for(let n=0;n<11;n++){const g=group(-1,2.6,0);g.rotation.x=(n-5)*.235;g.rotation.z=.3;const len=16-Math.abs(n-5)*1.15;
-    surf(40,16,(u,v)=>{const e=v*2-1,w=Math.pow(Math.sin(Math.PI*Math.min(1,u*.93+.035)),.7)*1.9*(1-.035*(Math.floor(u*22)%2)*Math.abs(e));return[-u*u*4+e*e*.5,u*len,e*w]},mt('#ffffff',.35,.25),(u,v)=>u>.72&&u<.88&&Math.abs(v-.5)<.28?tones[3]:tones[Math.abs(n-5)%3],0,0,0,g);
-    tube([[0,0,0],[-len*.12,len*.45,0],[-3.6,len*.95,0]],.14,gold,g)}
-  ball(1.8,mt('#c8102e',.05,.6),4.9,2.3,0,.6,1,1);const o=ring(1.9,.35,gold,5,2.3,0,q,false);o.rotation.y=Math.PI/2},
-"Argentina"(q,i,k){const{vessel,lathe,ring,mt,silver,tube,put,T,emblem,group,ball}=k;
+  for(const y of[4.5,7.6])ball(.75,gold,1.1,y,5.4,1,1,.5);ball(1.3,red,-4.6,15.4,5,1,.8,.6)}
+function tin(i,{vessel,lathe,ring,mt,silver,tube,put,T,emblem,group,ball},q){
   const paint=mt(i.c1,.06,.45),steel=mt('#c9d2d9',.22,.95);
   vessel([[7,0],[7,12]],.35,steel);for(const y of[.4,3,9.8,12])ring(7,.3,steel,0,y,0);
   put(new T.CircleGeometry(6.65,96),paint,0,9.2,0).rotation.x=-Math.PI/2;
-  lathe([[7.12,3.4],[7.12,9.4]],paint,0,0,0,q,0,24,1);emblem('sun',2.7,mt('#ffc83d',.2,.8),7.3,6.4,0).rotation.y=Math.PI/2;
+  lathe([[7.12,3.4],[7.12,9.4]],paint,0,0,0,q,0,24,1);emblem(i.emblem,2.7,mt(i.c2,.2,.8),7.3,6.4,0).rotation.y=Math.PI/2;
   for(const[a,len]of[[.5,6],[-.35,3.6],[1.3,4.4]]){const x=Math.cos(a)*7.15,z=Math.sin(a)*7.15;tube([[x,12.1,z],[x*1.01,12-len*.5,z*1.01],[x*1.01,12-len,z*1.01]],.55,paint);ball(.85,paint,x*1.01,11.8-len,z*1.01,1,1.3,1)}
-  tube([[0,11,-7.2],[0,18,-4],[0,19.6,0],[0,18,4],[0,11,7.2]],.22,steel);tube([[0,19.6,-2],[0,19.6,2]],.7,mt('#4a2410',.3));
-  const lid=group(-10,6.4,1);lid.rotation.z=-1.2;lathe([[0,0],[7,0],[7.2,.7],[6.2,.8],[6,.4],[0,.5]],steel,0,0,0,lid);
-  const brush=group(-4,13,0);brush.rotation.z=.32;tube([[0,0,0],[13,0,0]],.55,mt('#c98a3d',.25),brush);lathe([[0,0],[1.2,0],[1.2,2.6],[0,2.6]],steel,13,0,0,brush).rotation.z=-Math.PI/2;
-  for(let n=0;n<34;n++){const a=n*2.4,r=Math.sqrt(n)*.2;tube([[15.4,Math.cos(a)*r*.6,Math.sin(a)*r],[18.4,Math.cos(a)*r,Math.sin(a)*r*1.2]],.1,paint,brush)}},
-"Colombia"(q,i,k){const{vessel,lathe,put,ball,ring,tube,gold,mt,glass,T,group}=k;
-  tube([[-30,0,0],[0,0,0],[30,0,0]],.35,gold);
-  ['#c8102e','#f4a300','#1668c0','#12a15a','#f4a300','#c8102e'].forEach((c,n)=>{const g=group(-27.5+n*11,.3,0);
-    lathe([[0,0],[2.5,0],[2.8,.6],[0,.8]],gold,0,0,0,g);vessel([[2.6,.4],[3.7,3.6],[3.2,6.6]],.22,glass(c,.5),0,0,0,g);ring(3.2,.28,gold,0,6.6,0,g);
-    lathe([[0,.6],[.95,.7],[.9,4.6],[0,4.7]],mt('#fbf1dc',.6),0,0,0,g);
-    lathe([[0,5],[.62,5.8],[.55,6.8],[0,8.6]],mt('#ffd866',.3,0,{emissive:0xff9500}),0,0,0,g);ball(1.5,glass('#ffb03a',.28),0,6.4,0,1,1.3,1,g)})},
-"Peru"(q,i,k){const{surf,lathe,ring,mt,ball,tube,white}=k;
-  const bands=v=>v<.08?'#f2b134':v<.14?i.c1:v<.2?'#f7f5f0':v<.3?'#1668c0':v<.36?'#f7f5f0':v<.56?i.c1:v<.64?'#f2b134':v<.7?'#12613a':i.c1;
-  surf(180,72,(u,v)=>{const a=u*Math.PI*2,r=(8.8*Math.cos(v*Math.PI/2*.93)+.4*(1-v))*(1+.016*Math.sin(a*60));return[Math.cos(a)*r,Math.sin(v*Math.PI/2)*12.4,Math.sin(a)*r]},mt('#ffffff',.95),(u,v)=>v>.2&&v<.3&&Math.floor(u*36)%2?'#f7f5f0':bands(v));
-  lathe([[8.6,.2],[7,7],[3,11.4],[0,11.8]],mt('#3a0c08',.95));
-  for(const s of[-1,1]){surf(24,24,(u,v)=>{const w=(1-u*u*.85)*4.6,e=v*2-1;return[e*w,.6-u*8,s*(9.1-e*e*w*w*.05+u*.6)]},mt('#ffffff',.95),(u,v)=>u>.62&&u<.78?'#f2b134':i.c1);
-    tube([[0,-7.2,s*9.6],[.8,-10,s*9.9],[-.2,-12.6,s*9.5]],.45,mt('#f2b134',.9));for(let n=0;n<26;n++){const a=n*2.4,y=1-n/13;const r=Math.sqrt(1-y*y)*1.25;ball(.55,mt('#f7f5f0',1),-.2+Math.cos(a)*r,-13.3+y*1.25,s*9.5+Math.sin(a)*r)}}
-  for(let n=0;n<70;n++){const y=1-n/35,r=Math.sqrt(1-y*y)*2.3,a=n*2.4;ball(.8,mt(n%3?'#f2b134':'#c0392b',1),Math.cos(a)*r,14.2+y*2.3,Math.sin(a)*r)}},
-"Egypt"(q,i,k){const{ball,mt,gold,surf,tube,ring,lathe,group}=k;
-  const blue=mt('#1054b0',.08,.75),teal=mt('#0f8f8a',.1,.7);
-  lathe([[0,0],[5.6,0],[4.6,1.6],[2.2,2.8],[1.5,6.4],[0,6.6]],gold);for(const y of[.5,6])ring(y<1?5.3:1.7,.22,gold,0,y,0);
-  ball(4.3,blue,0,10.4,0,.82,1.22,.62);ball(2.9,gold,0,14.9,.2,1.05,.7,.72);ball(2,blue,0,17,.3,1,.75,.75);
-  tube([[0,14.2,2.6],[0,10.4,2.75],[0,5.8,1.6]],.2,gold);for(const s of[-1,1])tube([[0,13.8,2.5],[s*2.2,11,2.5],[s*2.4,6.8,1.4]],.16,gold);
-  for(const d of[-1,1]){for(let n=0;n<9;n++){const g=group(d*2.6,11.4,-.3-n*.09);g.rotation.z=d*(.85-n*.19);g.scale.x=d;const len=14.5-n*.75;
-      surf(24,8,(u,v)=>{const e=v*2-1,w=Math.sin(Math.PI*Math.min(1,u*.9+.07))*1.05;return[u*len,e*w,(1-e*e)*.45]},[blue,gold,teal][n%3],null,0,0,0,g)}
-    for(const y of[9,13.6])tube([[d*2.4,y,.8],[d*5.6,y-1.6,1.8],[d*6.6,y-4.4,1.2],[d*5.2,y-5.6,1]],.34,gold);tube([[d*1,17.8,.8],[d*2.6,19.4,.8]],.3,gold)}
-  ring(3.1,.4,gold,0,21.4,0,q,false);ball(2.5,mt('#ff6a12',.05,.6),0,21.4,0,1,1,.55)},
-"Kenya"(q,i,k){const{surf,mt,tube,ball,gold}=k;
-  const a0=-.35,arc=Math.PI+.7;
-  surf(120,96,(u,v)=>{const a=a0+u*arc,x=(v-.5)*16,r=11.45+.14*Math.sin(u*46)*Math.sin(v*40)*.3+Math.pow(Math.abs(v-.5)*2,6)*.25;return[x,Math.sin(a)*r,Math.cos(a)*r]},mt('#ffffff',.9),(u,v)=>{const s=Math.floor(v*16)%4===1,t=Math.floor(u*24)%5===2,line=Math.abs((v*16)%4-3)<.14||Math.abs((u*24)%5-4.5)<.1;return line?'#f7f5f0':s&&t?'#08080a':s||t?'#5a0a14':i.c1});
-  for(const x of[-8,8]){tube(Array.from({length:25},(_,n)=>{const a=a0+n/24*arc;return[x,Math.sin(a)*11.6,Math.cos(a)*11.6]}),.42,mt(i.c2,.6))}
-  for(const u of[0,1])for(let n=0;n<17;n++){const a=a0+u*arc,y=Math.sin(a)*11.5,z=Math.cos(a)*11.5,x=-7.6+n*.95;tube([[x,y,z],[x+.1,y-1.6,z*1.01],[x,y-3,z*1.01]],.2,mt(n%2?i.c1:'#f7f5f0',.8));ball(.34,gold,x,y-3.2,z*1.01)}},
-"India"(q,i,k){const{ball,green,mt,surf,group,leaf,gold,tube}=k;
-  const bloom=(x,y,z,c,r)=>{const g=group(x,y,z);g.lookAt(x*3,y+6,z*3);
-    for(const[s,d,n]of[[1,0,13],[.74,.55,11],[.5,1,9]])surf(96,6,(u,v)=>{const a=u*Math.PI*2,rr=v*r*s*(1+.16*Math.abs(Math.sin(a*n/2))*v);return[Math.cos(a)*rr,Math.sin(a)*rr,d+v*v*r*.38+Math.sin(a*n*1.5)*v*.22]},mt(c,.65),null,0,0,0,g);ball(r*.2,mt('#c96a08',.7),0,0,1.5,1,1,1,g)};
-  const path=Array.from({length:33},(_,n)=>{const t=n/32*Math.PI*2;return[Math.sin(t)*8,-Math.cos(t)*2.5,Math.cos(t)*8]});tube(path,.45,green);
-  for(let a=0;a<20;a++){const t=a/20*Math.PI*2;bloom(Math.sin(t)*8,-Math.cos(t)*2.5,Math.cos(t)*8,a%2?i.c1:i.c2,2.1);if(a%4===2)leaf(4,2,green,Math.sin(t)*8,-Math.cos(t)*2.5-1,Math.cos(t)*8,t-1.57,q,-.8)}
-  for(let n=1;n<6;n++)bloom(.01,-2.6-n*2.1,8.4,n%2?i.c1:i.c2,1.6);ball(1.4,gold,0,-15.2,8.4,1,1.4,1)},
-"China"(q,i,k){const{lathe,ring,tube,gold,mt,group,ball,surf}=k;
-  tube([[-30,8,0],[-15,4,0],[0,8,0],[15,4,0],[30,8,0]],.3,gold);
-  for(const x of[-22.5,-7.5,7.5,22.5]){const g=group(x,0,0);tube([[0,4.6,0],[0,6,0]],.14,gold,g);
-    lathe([[1.8,3.6],[3.4,2.6],[4.3,0],[3.4,-2.6],[1.8,-3.6]],mt('#d5101f',.3,.1,{emissive:0x4a0805}),0,0,0,g,.035,16);
-    for(let a=0;a<8;a++){const t=a/16*Math.PI*2+.098;for(const s of[t,t+Math.PI])tube([[1.85,3.55],[3.5,2.6],[4.45,0],[3.5,-2.6],[1.85,-3.55]].map(([r,y])=>[Math.cos(s)*r,y,Math.sin(s)*r]),.09,gold,g)}
-    for(const s of[-1,1]){lathe([[1.9,0],[2.15,.2],[2.15,1],[1.6,1.2]],gold,0,s>0?3.5:-4.7,0,g,0,24,1)}
-    ball(.7,gold,0,-5.3,0,1,1,1,g);for(let n=0;n<22;n++){const a=n*2.4,r=Math.sqrt(n)*.22;tube([[0,-5.6,0],[Math.cos(a)*r,-7.6,Math.sin(a)*r],[Math.cos(a)*r*1.5,-10.4,Math.sin(a)*r*1.5]],.09,mt(n%5?'#d5101f':'#ffc83d',.5),g)}}},
-"Australia"(q,i,k){const{surf,mt,emblem,dark,group,slab,ring}=k;
-  const g=group(0,20,0);g.rotation.y=Math.PI/2;
-  surf(120,96,(u,v)=>{const t=u*2-1,a=v*Math.PI*2,w=6.6*Math.pow(Math.max(0,1-Math.pow(Math.abs(t),2.3)),.62),d=1.25*Math.pow(Math.max(0,1-t*t*t*t),.5);return[Math.cos(a)*w,t*22,Math.sin(a)*d+Math.pow(Math.max(0,t),4)*1.6]},mt('#ffffff',.05,.2),(u,v)=>{const x=Math.abs(Math.cos(v*Math.PI*2));return x<.1?'#f7f5f0':x>.62&&x<.75?'#f7f5f0':x>=.75?'#c8102e':'#1668c0'},0,0,0,g);
-  for(const z of[-1.45,1.45])for(const[x,y]of[[-2.2,9],[2.2,3],[-1.8,-4],[1.6,-10]])emblem('star',1.3,mt('#f7f5f0',.2),x,y,z,g);
-  const fin=slab([[0,0],[5,0],[5.6,.8],[2,5.4],[.6,4.2]],.3,dark,0,-19,-1,g,.18);fin.rotation.y=Math.PI/2;
-  for(const y of[-9,7]){const o=ring(6.7,.5,mt('#14100c',.5),0,y,0,g);o.scale.set(1,.3,1)}},
-"New Zealand"(q,i,k){const{tube,silver,ring,surf,group,mt}=k;
-  const path=Array.from({length:41},(_,n)=>{const t=n/40*Math.PI;return[Math.cos(t)*7,9-Math.sin(t)*8,0]});
-  path.forEach((p,n)=>{if(n%2===0){const o=ring(.72,.19,silver,p[0],p[1],0,q,false);o.rotation.y=n%4?1.2:0}});tube(path,.14,silver);ring(.9,.28,silver,0,.4,.6,q,false);
-  tube([[0,0,1],[.55,-6,1.5],[-.5,-13.6,1]],.3,silver);
-  const bright=mt('#f2f6f8',.08,1);
-  for(let n=0;n<13;n++){const y=-.6-n*.98,len=4.4*(1-n/15),x=Math.sin(n/13*Math.PI)*.55;
-    for(const s of[-1,1]){const g=group(x,y,1.25);g.rotation.z=s>0?-.42:Math.PI+.42;surf(16,6,(u,v)=>{const e=v*2-1,w=Math.sin(Math.PI*Math.min(1,u*.9+.06))*.62*(1-.18*(Math.floor(u*8)%2)*Math.abs(e));return[u*len,e*w,(1-e*e)*.3-u*u*.5]},bright,null,0,0,0,g)}}},
-"Samoa"(q,i,k){const{mt,ball,gold,lathe,group,tube}=k;
-  tube(Array.from({length:41},(_,n)=>{const t=n/40*Math.PI*2;return[Math.sin(t)*7.4,-Math.cos(t)*8.4,0]}),.3,mt('#3a1208',.6));
-  for(let a=0;a<34;a++){const t=a/34*Math.PI*2,g=group(Math.sin(t)*7.4,-Math.cos(t)*8.4,0);g.rotation.z=t+Math.PI;g.rotation.y=(a%2-.5)*.5;
-    lathe([[0,-1.4],[.85,-1],[1.05,.6],[.85,2.6],[.35,4.3],[0,4.6]],mt(a%3?'#c8161d':'#e8481d',.08,.15),0,-.6,(a%2)*.5,g,.06,6)}
-  for(let a=0;a<34;a++){const t=(a+.5)/34*Math.PI*2;ball(.62,mt('#7a0c10',.15),Math.sin(t)*6.9,-Math.cos(t)*7.9,.9)}
-  ball(1.3,gold,0,-9,2.2);ball(.5,mt('#c8161d',.1),0,-9,3.4)},
-"Fiji"(q,i,k){const{slab,mt,gold,tube,ball,put,T,ring,emblem,dark,silver,surf,lathe,group}=k;
-  const pts=[];for(let n=0;n<96;n++){const a=n/96*Math.PI*2,x=Math.cos(a)*6.6,y=Math.sin(a)*8.2;pts.push([x*(1-.3*Math.exp(-Math.pow((y-1)/2.4,2))),y])}
-  const wood=mt('#b5773a',.12,.15),deep=mt('#3d1c0c',.2);
-  slab(pts,2.6,wood,0,0,0,q,1.1);tube(pts.concat([pts[0]]).filter((p,n)=>n%3===0).map(([x,y])=>[x*.99,y*.99,2.45]),.24,mt('#f0dcb4',.15));
-  put(new T.CircleGeometry(2.1,64),dark,0,1.2,2.45);ring(2.45,.34,deep,0,1.2,2.55,q,false);ring(3,.14,gold,0,1.2,2.45,q,false);
-  surf(40,32,(u,v)=>{const a=v*Math.PI*2,y=7.6+u*13,w=1.35-u*.2;return[Math.cos(a)*w,y,1.5+Math.sin(a)*.8]},deep);
-  slab([[-1.3,20.4],[1.3,20.4],[2.8,22],[2.6,26],[0,27],[-2.6,26],[-2.8,22]],.9,deep,0,0,1.5,q,.5);
-  for(let n=0;n<11;n++){const y=8.6+Math.pow(n/11,.9)*11.4;tube([[-1.15,y,2.35],[1.15,y,2.35]],.11,silver)}
-  slab([[-2.6,-4.8],[2.6,-4.8],[2.4,-3.6],[-2.4,-3.6]],.4,deep,0,0,2.75,q,.3);
-  for(const x of[-.75,-.25,.25,.75]){tube([[x*1.6,-4.2,3.4],[x,7,3],[x,20.6,2.7]],.07,silver)}
-  for(const d of[-1,1])for(const y of[22.4,24.6]){tube([[d*2.2,y,1.5],[d*3.8,y,1.5]],.22,silver);ball(.75,gold,d*4.1,y,1.5,.8,1,.55)}
-  emblem('flower',1.8,mt('#f7f5f0',.2),3,-3.4,2.55)}
+  tube([[0,11,-7.2],[0,18,-4],[0,19.6,0],[0,18,4],[0,11,7.2]],.22,steel);tube([[0,19.6,-2],[0,19.6,2]],.7,mt('#4a2410',.3))}
+/* a velvet cushion with gold piping and tassels */
+function cushion(k,colour,r,y=0){
+  const{lathe,mt,ring,ball,gold}=k;
+  lathe([[0,y],[r*.85,y],[r,y+1.2],[r*.85,y+2.6],[r*.4,y+3],[0,y+2.8]],mt(colour,.9));ring(r,.3,gold,0,y+1.2,0);
+  for(let n=0;n<4;n++){const a=n*Math.PI/2+.78,x=Math.cos(a)*r*1.03,z=Math.sin(a)*r*1.03;ball(.55,gold,x,y+1.1,z);lathe([[0,0],[.7,0],[.3,1.4],[0,1.5]],gold,x,y-.6,z)}}
+
+const ART={
+"Lebanon"(q,i,k){const{lathe,mt,ring,ball,tube,surf,gold,holly,slab,emblem}=k;
+  const brass=mt(i.c1,.22,1),crust=mt('#c9801f',.35),honey=mt('#e8a62c',.12,.15),nut=mt('#5f9a30',.5);
+  lathe([[0,0],[13.4,0],[14.8,.5],[15,1.7],[14.3,1.8],[13.6,.9],[0,.8]],brass);for(const r of[12.8,13.4])ring(r,.14,gold,0,.9,0);
+  const diamond=(x,y,z)=>{slab([[-2,0],[0,1.35],[2,0],[0,-1.35]],.55,crust,x,y,z,q,.35).rotation.x=-Math.PI/2;
+    slab([[-1.7,0],[0,1.1],[1.7,0],[0,-1.1]],.2,honey,x,y+.75,z,q,.2).rotation.x=-Math.PI/2;
+    for(let n=0;n<7;n++){const a=n*2.4,r=Math.sqrt(n)*.25;ball(.24,nut,x+Math.cos(a)*r,y+1.15,z+Math.sin(a)*r,1,.6,1)}};
+  for(const[x,z]of[[0,0],[-4.3,0],[4.3,0],[-8.6,0],[8.6,0],[-2.15,3.2],[2.15,3.2],[-6.45,3.2],[6.45,3.2],[-2.15,-3.2],[2.15,-3.2],[-6.45,-3.2],[6.45,-3.2],[0,6.4],[-4.3,6.4],[4.3,6.4],[0,-6.4],[-4.3,-6.4],[4.3,-6.4]])diamond(x,1.45,z);
+  for(const[x,z]of[[0,0],[-2.15,3.2],[2.15,3.2],[0,-3.2]])diamond(x,3.1,z-.2);
+  holly(9.5,1.6,7)},
+"Italy"(q,i,k){jacket(i,k)},
+"France"(q,i,k){const{lathe,mt,tube,ball,gold,ring,holly,group,surf}=k;
+  const crust=mt('#c4822f',.4),score=mt('#f0cf8c',.55);
+  for(const[x,z,h,lx,lz]of[[0,0,27,0,0],[-2.5,1,24,-.14,.04],[2.5,.8,25,.13,.03],[.4,-2.3,23,.02,-.13],[-.2,2.5,22,-.03,.14]]){
+    const g=group(x*.55,0,z*.55);g.rotation.z=-lx;g.rotation.x=lz;
+    lathe([[0,0],[1.3,.5],[1.9,3],[2,h*.5],[1.9,h-3],[1.2,h-.8],[0,h]],crust,0,0,0,g);
+    for(let n=0;n<5;n++){const y=h*.56+n*2.3;tube([[-1.3,y,1.55],[0,y+.8,2.05],[1.3,y+1.6,1.55]],.34,score,g)}}
+  surf(96,24,(u,v)=>{const a=u*Math.PI*2,y=v*(12+Math.sin(a*3)*1.2),r=2.6+v*2.6;return[Math.cos(a)*r,y,Math.sin(a)*r]},mt('#f3e6c8',.8));
+  ring(3.9,.55,mt(i.c2,.3),0,6.6,0);ball(1.1,gold,0,6.6,4.2);holly(2.6,9,3.6)},
+"United Kingdom"(q,i,k){const{lathe,mt,slab,ball,gold,white,emblem,holly,dark,put,T,glass}=k;
+  const red=mt(i.c1,.12,.25),pane=mt('#ffdf8a',.2,0,{emissive:0x8a5a10});
+  const box=(w,h,d,m,x,y,z,b=.35)=>slab([[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]],d,m,x,y,z,q,b);
+  box(11,1.2,11,dark,0,0,0);box(9.4,17,9.4,red,0,1.4,0,.5);box(10.4,1.6,10.4,red,0,18.6,0);
+  lathe([[0,20.2],[5.2,20.3],[3.6,22.4],[0,23.2]],red);ball(.9,gold,0,23.8,0);
+  for(let s=0;s<4;s++){const g=new T.Group();g.rotation.y=s*Math.PI/2;q.add(g);
+    for(let c=0;c<3;c++)for(let r=0;r<5;r++){const o=slab([[-.9,0],[.9,0],[.9,2],[-.9,2]],.3,pane,(c-1)*2.4,4+r*2.55,5.2,g,.08)}
+    slab([[-3.6,0],[3.6,0],[3.6,1.3],[-3.6,1.3]],.4,white,0,17,5.15,g,.12);
+    emblem('crown',.85,gold,0,19.4,5.55,g)}
+  holly(3.5,20.3,5)},
+"Ireland"(q,i,k){tin(i,k,q)},
+"Mexico"(q,i,k){const{lathe,mt,ring,ball,gold,surf,tube}=k;
+  const felt=mt(i.c1,.55,.1);
+  lathe([[8.4,2.2],[11,1],[16,.9],[18.5,2.2],[19.4,4.6],[18.4,4.8],[17,3],[13,2.4],[9,3]],felt);
+  lathe([[8.8,2],[8.4,7],[6.4,13],[3.6,16.2],[0,16.8]],felt);
+  ring(19,.55,gold,0,4.7,0);ring(14,.2,gold,0,2.35,0);ring(8.9,.35,gold,0,2.9,0);ring(8.55,.3,mt('#c8102e',.3),0,5,0);ring(8.2,.3,gold,0,7,0);
+  for(let n=0;n<26;n++){const a=n/26*Math.PI*2,p=(r,y,d=0)=>[Math.cos(a+d)*r,y,Math.sin(a+d)*r];tube([p(15,2.3,-.1),p(17.2,3.1),p(15,2.3,.1)],.16,gold);ball(.32,gold,...p(12.2,2.3))}
+  for(let n=0;n<10;n++){const a=n/10*Math.PI*2;tube([[Math.cos(a)*7.9,7.6,Math.sin(a)*7.9],[Math.cos(a+.3)*7,11,Math.sin(a+.3)*7],[Math.cos(a)*5.9,13.6,Math.sin(a)*5.9]],.15,gold)}},
+"United States of America"(q,i,k){const{tube,mt,ring,ball,gold,slab,emblem}=k;
+  const path=Array.from({length:41},(_,n)=>{const t=n/40*Math.PI;return[Math.cos(t)*7,9-Math.sin(t)*9,0]});
+  path.forEach((p,n)=>{if(n%2===0){const o=ring(.75,.22,gold,p[0],p[1],0,q,false);o.rotation.y=n%4?1.2:0}});tube(path,.14,gold);
+  const pts=[];for(let n=0;n<10;n++){const a=n/10*Math.PI*2,r=n%2?2.9:6.6;pts.push([Math.sin(a)*r,Math.cos(a)*r])}
+  slab(pts,.9,mt(i.c1,.14,1),0,-6.6,.8,q,.55);for(let n=0;n<10;n+=2){const a=n/10*Math.PI*2;ball(.85,gold,Math.sin(a)*7.1,-6.6+Math.cos(a)*7.1,.8)}
+  ring(2.5,.3,gold,0,-6.6,1.9,q,false);emblem('star',1.6,mt(i.c2,.15),0,-6.6,2)},
+"Canada"(q,i,k){const{slab,mt,tube,lathe,ring,emblem,gold,group,holly}=k;
+  const wood=mt(i.c1,.3),tape=mt('#f2f0ea',.6);
+  for(const s of[-1,1]){const g=group(0,0,s*.9);g.scale.x=s;
+    slab([[-9,0],[-7.6,-.6],[11.4,29],[9.8,30]],1.1,wood,0,0,0,g,.4);
+    slab([[-9,0],[-7.6,-.6],[-9.4,-3],[-16,-3.2],[-16.4,-.8],[-10.6,-.6]],.9,wood,0,0,0,g,.45);
+    for(let n=0;n<5;n++){const x=-15+n*1.15;tube([[x,-3.6,.95],[x+.5,-.4,.95]],.28,tape,g);tube([[x,-3.6,-.95],[x+.5,-.4,-.95]],.28,tape,g)}
+    for(let n=0;n<6;n++){const t=n*.75;tube([[8.3+t*.55,26.4+t*.85,1],[9.8+t*.55,25.5+t*.85,1]],.3,mt(i.c2,.5),g)}}
+  const puck=lathe([[0,-1.1],[4.2,-1.1],[4.6,-.6],[4.6,.6],[4.2,1.1],[0,1.1]],mt('#0d0d10',.35,.2),0,12,3);puck.rotation.x=Math.PI/2;
+  ring(4.1,.22,gold,0,12,4.2,q,false);emblem('maple',2.6,mt(i.c2,.15),0,12,4.4);holly(0,18,2.5)},
+"Jamaica"(q,i,k){const{slab,mt,lathe,ring,ball,gold,holly,tube}=k;
+  const cab=mt(i.c1,.2,.3),cone=mt('#24242b',.6),stripe=[mt('#0f8a3f',.25),mt(i.c2,.25),mt('#c8102e',.25)];
+  const box=(w,h,y)=>slab([[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]],8,cab,0,y,0,q,.8);
+  const speaker=(x,y,r)=>{const g=lathe([[0,0],[r*.3,-.1],[r,.9],[r+.5,.9],[r+.5,0],[0,-.3]],cone,x,y,4.8);g.rotation.x=Math.PI/2;ring(r+.45,.35,gold,x,y,5.8,q,false);ball(r*.3,gold,x,y,5,1,1,.6)};
+  box(20,11,0);speaker(-5,5.5,3.8);speaker(5,5.5,3.8);
+  box(16,8,12.4);speaker(-4,16.4,2.7);speaker(4,16.4,2.7);
+  box(12,5,21.8);for(let n=0;n<5;n++)ball(.6,gold,-4+n*2,24.3,4.6,1,1,.5);
+  stripe.forEach((m,n)=>tube([[-9.6,11.3+n*.01+(n-1)*.5,4.9],[9.6,11.3+(n-1)*.5,4.9]],.28,m));
+  holly(3,27.3,1)},
+"Brazil"(q,i,k){const{lathe,vessel,mt,ring,ball,tube,gold,emblem,holly,slab}=k;
+  const cup=mt(i.c1,.1,1),stone=mt('#1b100a',.15,.2);
+  lathe([[0,0],[6.4,0],[6.8,.6],[6,3.4],[4.6,3.8],[0,3.9]],stone);ring(6.6,.3,gold,0,.8,0);ring(5.2,.55,mt(i.c2,.1,.5),0,3.4,0);
+  lathe([[0,3.8],[4,4.2],[2.2,5.6],[2,9],[3,10.4],[2.2,11.4],[0,11.6]],cup);
+  vessel([[2.4,11.2],[6.2,13.4],[8,17],[8.6,22],[9.2,23.4]],.45,cup);ring(9.2,.35,gold,0,23.4,0);ring(7.9,.22,gold,0,17,0);
+  for(const s of[-1,1])tube([[s*8.4,21.6,0],[s*12.4,21,0],[s*12,16.4,0],[s*7,14.2,0]],.75,cup);
+  emblem('star',2.4,mt('#fff3c4',.1,.9),0,19.4,8.5);holly(3.6,4,4.4)},
+"Argentina"(q,i,k){poncho(i,k,(u,v)=>{const s=Math.floor(v*9)%3;return Math.abs(v-.5)<.035&&Math.floor(u*30)%3===0?'#f4b400':s===1?i.c2:i.c1},i.c2)},
+"Colombia"(q,i,k){const{lathe,mt,glass,gold,ring,ball,holly,put,T,group}=k;
+  cushion(k,i.c2,11);
+  const gem=(r0,r1,y0,y1,m)=>{const o=put(new T.CylinderGeometry(r1,r0,y1-y0,8,1),m,0,(y0+y1)/2,0);return o};
+  const green=new T.MeshPhysicalMaterial({color:k.col(i.c1),roughness:.02,metalness:.35,clearcoat:1,emissive:0x04301c,flatShading:true});
+  gem(.3,8,3,10.4,green);gem(8,8,10.4,11.6,green);gem(8,4.8,11.6,15,green);
+  ring(8.2,.45,gold,0,11,0);for(let n=0;n<4;n++){const a=n*Math.PI/2;k.tube([[Math.cos(a)*2.4,3,Math.sin(a)*2.4],[Math.cos(a)*6.4,7,Math.sin(a)*6.4],[Math.cos(a)*8.3,11.4,Math.sin(a)*8.3]],.45,gold)}
+  for(const[x,y,z,s]of[[5.5,16,5,.9],[-6,13,4,.65],[2,18,-3,.55]]){k.tube([[x-s*2,y,z],[x+s*2,y,z]],.12,k.white);k.tube([[x,y-s*2,z],[x,y+s*2,z]],.12,k.white)}
+  holly(7.5,2.6,7)},
+"Peru"(q,i,k){const{tube,mt,ring,ball,lathe,gold}=k;
+  const path=Array.from({length:41},(_,n)=>{const t=n/40*Math.PI;return[Math.cos(t)*7,9-Math.sin(t)*9,0]});
+  path.forEach((p,n)=>{if(n%2===0){const o=ring(.85,.26,gold,p[0],p[1],0,q,false);o.rotation.y=n%4?1.2:0}});tube(path,.16,gold);
+  const sun=mt(i.c1,.16,1),deep=mt(i.c2,.3,.9);
+  const disc=lathe([[0,0],[5.2,0],[5.5,.5],[5,1.1],[0,1.5]],sun,0,-6.6,.4);disc.rotation.x=Math.PI/2;
+  for(let n=0;n<16;n++){const a=n/16*Math.PI*2,len=n%2?7.2:8.8,p=r=>[Math.sin(a)*r,-6.6+Math.cos(a)*r,.9];tube([p(5.2),p(len)],n%2?.42:.6,sun);ball(n%2?.5:.75,sun,...p(len))}
+  ring(3.9,.28,deep,0,-6.6,1.7,q,false);
+  for(const s of[-1,1]){ball(.75,deep,s*1.6,-5.6,2,1.2,.8,.5);tube([[s*.6,-4.5,2],[s*2.6,-4.2,1.9]],.22,deep)}
+  tube([[0,-5.6,2],[0,-7.4,2.5]],.4,deep);tube([[-2,-8.7,1.9],[0,-9.3,2],[2,-8.7,1.9]],.3,deep)},
+"Egypt"(q,i,k){const{lathe,mt,ring,ball,tube,gold,surf,group,dark}=k;
+  const felt=mt(i.c1,.7);
+  lathe([[9,.6],[8.9,1.6],[7,13],[6.5,14],[0,14.3]],felt);ring(9,.5,gold,0,1.3,0);ring(8.5,.2,gold,0,4.2,0);
+  const s=group(8.3,7.4,0);s.rotation.y=Math.PI/2;s.rotation.order='YXZ';s.rotation.x=-.17;
+  ball(1.7,mt('#1054b0',.08,.7),0,0,.4,.85,1.2,.6,s);ball(1,gold,0,2.2,.4,1,.75,.7,s);
+  for(const d of[-1,1])for(let n=0;n<4;n++)tube([[d*1.1,.4-n*.35,.4],[d*(4.6-n*.5),2.8-n*1.1,.35]],.34,n%2?mt('#0f8f8a',.15,.6):gold,s);
+  const black=mt('#0c0b0e',.6);tube([[0,14.4,0],[-4,15.2,1],[-7.6,13.6,2],[-8.6,10,2.4]],.3,black);ball(1,gold,0,14.6,0);
+  for(let n=0;n<22;n++){const a=n*2.4,r=Math.sqrt(n)*.24;tube([[-8.6,10,2.4],[-8.8+Math.cos(a)*r*1.4,5.6,2.6+Math.sin(a)*r*1.4]],.14,black)}},
+"Kenya"(q,i,k){const{ball,lathe,mt,ring,tube,gold,surf,group}=k;
+  const g=mt(i.c1,.18,1),mane=mt('#d8901c',.3,.9),dk=mt('#1a0e04',.25,.4);
+  lathe([[0,0],[7.4,0],[7.8,.8],[6,2.6],[0,2.8]],mt('#1b100a',.15,.2));ring(7.5,.3,gold,0,1,0);
+  lathe([[0,2.6],[4.4,3],[3.4,6],[4.6,9],[0,11]],mane);
+  for(const[R,n,len,z]of[[7.2,20,4.4,-1],[5.4,17,3.8,.8],[3.9,14,2.8,2.2]])for(let a=0;a<n;a++){const t=a/n*Math.PI*2+R,c=Math.cos(t),s=Math.sin(t),p=(r,d,w)=>[c*r-s*w,13+s*r+c*w,z+d];
+    tube([p(R-len,.6,0),p(R-len*.4,.9,.5),p(R+.6,-.4,1.2)],.85,a%2?mane:g)}
+  ball(4.6,g,0,13,2.4,1,1.05,.85);
+  for(const s of[-1,1]){ball(1.5,g,s*3.8,17.2,2.2,1,1,.6);ball(.8,mane,s*3.8,17.2,3,1,1,.5);ball(.7,dk,s*1.8,14.2,6,1,.65,.5);tube([[s*.7,15.2,6.2],[s*3,15.8,5.6]],.34,mane);ball(1.9,g,s*1.25,10.9,6.2,1.1,.85,.85)
+    for(let n=0;n<3;n++)tube([[s*2,11.2-n*.5,7.6],[s*5.4,11.8-n*1.1,6.8]],.08,mt('#fff0c0',.2,.8))}
+  tube([[0,14,6.4],[0,12.2,7.6]],.8,g);ball(.95,dk,0,12,7.9,1.25,.75,.7);ball(1.4,g,0,9.2,5.6,1.2,.8,.9)},
+"Nigeria"(q,i,k){const{lathe,mt,ring,tube,gold,group,ball}=k;
+  tube([[-30,8,0],[0,9.4,0],[30,8,0]],.4,gold);
+  for(const x of[-21,-7,7,21]){const g=group(x,0,0);
+    lathe([[0,-5.4],[3.7,-5.2],[3.9,-4.4],[2,-1],[1.8,0],[2,1],[3.9,4.4],[3.7,5.2],[0,5.4]],mt(i.c1,.3),0,0,0,g);
+    for(const y of[-5,5]){ring(3.9,.55,mt(i.c2,.4),0,y,0,g);lathe([[0,0],[3.5,0],[3.4,.35],[0,.45]],mt('#ecd7a8',.8),0,y>0?5.2:-5.6,0,g)}
+    for(let a=0;a<14;a++){const t=a/14*Math.PI*2;tube([[Math.cos(t)*3.8,4.9,Math.sin(t)*3.8],[Math.cos(t+.2)*2.1,0,Math.sin(t+.2)*2.1],[Math.cos(t+.44)*3.8,-4.9,Math.sin(t+.44)*3.8]],.13,mt('#f3e2b8',.6),g)}
+    ring(2.2,.35,gold,0,0,0,g);tube([[0,5.6,0],[0,8.6,0]],.18,gold,g)}},
+"South Africa"(q,i,k){const{lathe,vessel,mt,ring,gold,group,tube,ball}=k;
+  const tones=[i.c1,i.c2,'#c8102e',i.c1];
+  tube([[-30,1.5,0],[30,1.5,0]],.35,gold);
+  [-22,-7,8,23].forEach((x,n)=>{const g=group(x-6,1.5,0);g.rotation.z=-Math.PI/2+.12;const m=mt(tones[n],.12,n%3?.4:.9);
+    vessel([[1,0],[.95,4],[1.15,8],[1.7,10.6],[2.9,12.6],[4.2,13.8]],.3,m,0,0,0,g);
+    ring(4.2,.34,gold,0,13.8,0,g);ring(1.3,.32,gold,0,.3,0,g);ring(1.3,.3,gold,0,6,0,g);ring(1.6,.3,gold,0,9.8,0,g)})},
+"Japan"(q,i,k){jacket(i,k)},
+"India"(q,i,k){tin(i,k,q)},
+"China"(q,i,k){const{surf,mt,ring,ball,gold,holly,lathe}=k;
+  cushion(k,i.c2,11.5);
+  const g=mt(i.c1,.1,1);
+  /* boat-shaped ingot with raised ends */
+  surf(120,40,(u,v)=>{const a=u*Math.PI*2,c=Math.cos(a),s=Math.sin(a),lift=Math.pow(Math.abs(c),3)*v*v*5.6,r=.55+.45*Math.sin(v*Math.PI/2);return[c*13*r,3+v*6+lift,s*6.6*r]},g);
+  surf(96,16,(u,v)=>{const a=u*Math.PI*2,c=Math.cos(a),s=Math.sin(a),f=1-v*.96,lift=Math.pow(Math.abs(c),3)*f*f*5.6;return[c*13*f,9+lift-Math.sin(v*Math.PI)*.8,s*6.6*f]},mt(i.c1,.16,1));
+  ball(4.6,g,0,9.4,0,1,.85,1);
+  k.tube(Array.from({length:49},(_,n)=>{const a=n/48*Math.PI*2,c=Math.cos(a);return[c*13,9+Math.pow(Math.abs(c),3)*5.6,Math.sin(a)*6.6]}),.45,gold);
+  holly(8,2.8,8)},
+"Australia"(q,i,k){const{lathe,mt,ring,ball,tube,gold,dark}=k;
+  const felt=mt(i.c1,.75);
+  lathe([[8,1],[10,.4],[13.6,.3],[15.2,1.4],[14.4,1.8],[13,1.1],[9,1.6]],felt);
+  lathe([[8.6,.8],[8.2,5],[6.6,8.4],[3,9.6],[0,8.6]],felt);ring(8.6,.7,mt('#2a150a',.4),0,2,0);
+  for(let n=0;n<12;n++){const a=n/12*Math.PI*2,x=Math.cos(a)*14.6,z=Math.sin(a)*14.6;tube([[x,1.2,z],[x*1.02,-3.4,z*1.02]],.14,mt('#e8dcc0',.8));
+    lathe([[0,0],[1.1,.1],[1.25,1.6],[1,2.9],[0,3]],mt(i.c2,.9),x*1.02,-6.2,z*1.02)}
+  ball(1,gold,8.7,3,0,.6,1,1)},
+"New Zealand"(q,i,k){const{tube,mt,ring,ball,gold}=k;
+  const cord=mt(i.c2,.6),stone=mt(i.c1,.06,.3,{emissive:0x032415});
+  tube(Array.from({length:33},(_,n)=>{const t=n/32*Math.PI*2;return[Math.sin(t)*8,-Math.cos(t)*2.5,Math.cos(t)*8]}),.55,cord);
+  for(const a of[-1.1,0,1.1]){const x=Math.sin(a)*8.3,z=Math.cos(a)*8.3,y=-Math.cos(a)*2.5,p=(u,v)=>[x+Math.cos(a)*u,y+v,z-Math.sin(a)*u];
+    tube([p(0,0),p(0,-3)],.3,cord);const curl=[];for(let n=0;n<=40;n++){const t=n/40,an=Math.PI/2-t*Math.PI*3.1,r=3.1*(1-t*.72);curl.push(p(Math.cos(an)*r,-6+Math.sin(an)*r))}
+    tube(curl,.85,stone);ball(1.5,stone,...curl[40]);ring(.9,.3,gold,...p(0,-2.6),q,false).rotation.y=a}},
+"Samoa"(q,i,k){const{mt,ball,ring,group,surf,leaf,green,gold}=k;
+  ring(8,1,green,0,1.4,0);
+  for(let n=0;n<14;n++){const a=n/14*Math.PI*2,x=Math.cos(a)*8,z=Math.sin(a)*8,c=n%2?i.c2:i.c1,g=group(x,2.6+(n%3)*.3,z);g.lookAt(x*3,14,z*3);
+    for(let p=0;p<5;p++){const h=group(0,0,0,g);h.rotation.z=p/5*Math.PI*2+n;surf(12,8,(u,v)=>{const e=v*2-1,w=Math.sin(Math.PI*Math.min(1,u*.85+.1))*1.45;return[e*w,u*3,u*u*1.1+e*e*.3]},mt(c,.55),null,0,0,0,h)}
+    ball(.8,mt(n%2?'#ffd23f':'#ff9f1c',.4),0,0,.8,1,1,1,g);leaf(4.4,2.2,green,x,1.6,z,-a+1.2,q,.3)}},
+"Fiji"(q,i,k){const{vessel,lathe,mt,ring,tube,ball,gold,holly,put,T,group}=k;
+  const wood=mt(i.c1,.22,.15),deep=mt('#3d1c0c',.3);
+  for(let n=0;n<4;n++){const a=n*Math.PI/2+.78,x=Math.cos(a)*9,z=Math.sin(a)*9;lathe([[0,0],[1.8,0],[1.2,2],[1.7,6],[0,6.2]],deep,x,0,z)}
+  vessel([[5,4],[10.5,6],[13.4,10],[14,13]],1,wood);ring(14,.55,gold,0,13,0);ring(12.3,.22,deep,0,8,0);
+  for(let n=0;n<28;n++){const a=n/28*Math.PI*2,p=(d,y,r)=>[Math.cos(a+d)*r,y,Math.sin(a+d)*r];tube([p(-.08,9.6,13.35),p(0,11.4,13.9),p(.08,9.6,13.35)],.16,mt('#f0dcb4',.3))}
+  put(new T.CircleGeometry(12.4,96),mt('#9a7a52',.1),0,11,0).rotation.x=-Math.PI/2;
+  const cup=group(3,11.4,2);vessel([[1.6,0],[3.4,1.2],[3.8,2.8]],.35,deep,0,0,0,cup);cup.rotation.z=.2;
+  holly(-10,13.4,9)},
+"Monaco"(q,i,k){const{lathe,ring,mt,gold,slab,holly,group,ball,white,red}=k;
+  const silk=mt(i.c1,.16,.35);
+  lathe([[8.3,1.6],[10.4,.6],[12.4,.8],[13.4,2.2],[12.8,2.5],[11.8,1.7],[9,2]],silk);ring(13.1,.3,gold,0,2.4,0);
+  lathe([[8.7,1.6],[8.2,8],[8.4,14],[9.2,18.4],[8.6,19],[0,18.8]],silk);
+  lathe([[8.85,2.2],[8.45,6.4]],mt(i.c2,.3,.3));ring(8.9,.25,gold,0,2.4,0);ring(8.5,.25,gold,0,6.4,0);
+  const card=group(6.4,7.8,6.7);card.rotation.y=.76;card.rotation.z=-.16;
+  slab([[-2.6,-3.4],[2.6,-3.4],[2.6,4.6],[-2.6,4.6]],.25,white,0,0,0,card,.2);
+  const black=mt('#0b0b0d',.3);slab([[0,3],[1.9,.6],[1.6,-.5],[.5,-.6],[.9,-1.8],[-.9,-1.8],[-.5,-.6],[-1.6,-.5],[-1.9,.6]],.15,black,0,0,.45,card,.08);
+  ball(.35,red,-1.8,3.6,.45,1,1,.4,card);
+  holly(8.2,3.6,-4.2)}
 };
+function poncho(i,{surf,mt,tube,ball,gold},shade,edge){
+  const a0=-.35,arc=Math.PI+.7;
+  surf(120,96,(u,v)=>{const a=a0+u*arc,x=(v-.5)*16,r=11.45+.14*Math.sin(u*46)*Math.sin(v*40)*.3+Math.pow(Math.abs(v-.5)*2,6)*.25;return[x,Math.sin(a)*r,Math.cos(a)*r]},mt('#ffffff',.9),shade);
+  for(const x of[-8,8])tube(Array.from({length:25},(_,n)=>{const a=a0+n/24*arc;return[x,Math.sin(a)*11.6,Math.cos(a)*11.6]}),.42,gold);
+  for(const u of[0,1])for(let n=0;n<17;n++){const a=a0+u*arc,y=Math.sin(a)*11.5,z=Math.cos(a)*11.5,x=-7.6+n*.95;tube([[x,y,z],[x+.1,y-1.6,z*1.01],[x,y-3,z*1.01]],.2,mt(n%2?i.c1:edge,.8));ball(.34,gold,x,y-3.2,z*1.01)}}
 const made={},gripped={};
-function model(i){if(!made[i.id]){const q=new THREE.Group();ART[i.id](q,i,kit(q));made[i.id]=q}return made[i.id].clone()}
+function model(i){if(!made[i.id]){const q=new THREE.Group();ART[i.country](q,i,kit(q));made[i.id]=q}return made[i.id].clone()}
 
 /* ----- Santa's hands: posed to fit whatever he's holding (model coordinates) ----- */
 const WRIST=s=>[9.5,15.5,s*7];
@@ -984,10 +967,11 @@ function strumHand(side,knuckle,tip){
 }
 /* how each held item sits, and where each hand goes */
 const HOLD={
+/* flat things rest on two open palms; tall things are held round the middle */
 "Lebanon":{at:[18.6,16.6,0],s:.52,ry:-.3,hands:()=>[cradleHand(1,[13,15.5,5.6],[18,16,3.6]),cradleHand(-1,[13,15.5,-5.6],[18,16,-3.6])]},
-"Italy":{at:[16.8,10,0],s:.68,ry:0,hands:()=>[gripHand(1,[16.8,14.6,0],[0,1,0],5),gripHand(-1,[16.8,14.6,0],[0,1,0],5)]},
-"Jamaica":{at:[15,11,1.4],s:.68,ry:Math.PI/2,hands:()=>[gripHand(1,[15,19.4,7.7],[0,1,0],.45),cradleHand(-1,[12.6,10,-3],[16,10.2,0])]},
-"Fiji":{at:[12.2,14,5],s:.62,neck:[0,.46,-.89],face:[1,0,0],hands:()=>[strumHand(1,[14.6,16.5,8.2],[15.4,13.2,3.6]),gripHand(-1,[13.1,19.5,-5.4],[0,.46,-.89],.85)]}
+"France":{at:[16,9,0],s:.7,ry:0,hands:()=>[gripHand(1,[16,13.6,0],[0,1,0],3.4),gripHand(-1,[16,13.6,0],[0,1,0],3.4)]},
+"Brazil":{at:[16,9,0],s:.7,ry:0,hands:()=>[gripHand(1,[16,14.6,0],[0,1,0],1.6),gripHand(-1,[16,14.6,0],[0,1,0],1.6)]},
+"Colombia":{at:[18,16,0],s:.62,ry:.4,hands:()=>[cradleHand(1,[13,15.2,5],[18,15.8,3.4]),cradleHand(-1,[13,15.2,-5],[18,15.8,-3.4])]}
 };
 
 /* dress the 3D models in whatever is worn */
@@ -1007,7 +991,7 @@ function apply(){
   const M=R3.m,X=-78;
   if(i=wear('santa:hat')){P.hat.forEach(o=>o.visible=false);place(i,M,X-10.5,40,0)}
   if(i=wear('santa:hand')){
-    const H=HOLD[i.id],q=place(i,M,X+H.at[0],H.at[1],H.at[2],H.s,H.ry||0);
+    const H=HOLD[i.country],q=place(i,M,X+H.at[0],H.at[1],H.at[2],H.s,H.ry||0);
     q.traverse(o=>{if(o.name==='table')o.visible=false});
     if(H.neck){const y=new T.Vector3(...H.neck).normalize(),z=new T.Vector3(...H.face),x=new T.Vector3().crossVectors(y,z).normalize();q.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,new T.Vector3().crossVectors(x,y)))}
     /* swap the rein hands for hands that fit the item */
@@ -1016,10 +1000,10 @@ function apply(){
     gripped[i.id]=gripped[i.id]||H.hands().map(shape=>R3.blob(shape,.7,.24,skin));
     for(const hand of gripped[i.id]){const o=hand.clone();o.position.set(X,0,0);o.castShadow=o.receiveShadow=true;M.add(o);R3.extras.push(o)}
   }
-  if(i=wear('santa:neck')){const at={"South Africa":[2.4,21,-5,.42,Math.PI/2],"New Zealand":[2.8,16,0,.7,Math.PI/2],"Samoa":[1.8,18,0,.75,Math.PI/2]}[i.id];place(i,M,X+at[0],at[1],at[2],at[3],at[4])}
+  if(i=wear('santa:neck'))place(i,M,X+2.6,17.5,0,.72,Math.PI/2);
   if(i=wear('sled:hood'))place(i,M,X+46,11,0,.85);
-  if(i=wear('sled:back')){const at={"France":[-58,18,0,.7,0],"Mexico":[-60,34,0,.85,Math.PI/2],"Canada":[-57,17,0,.8,0],"Australia":[-63,6,0,.9,0]}[i.id];place(i,M,X+at[0],at[1],at[2],at[3],at[4])}
-  if(i=wear('sled:side'))for(const z of[-24.5,24.5])i.id==='China'?place(i,M,X-2,3,z,.95):place(i,M,X-2,-3,z,.9);
+  if(i=wear('sled:back')){const at={"Canada":[-60,22,0,.8,0],"Jamaica":[-65,21,0,.82,Math.PI/2],"Fiji":[-65,27,0,.8,0]}[i.country];place(i,M,X+at[0],at[1],at[2],at[3],at[4])}
+  if(i=wear('sled:side'))for(const z of[-24.5,24.5])place(i,M,X-2,0,z,.9);
   R3.rope();
   R3.team.forEach(({d})=>{
     let j;
@@ -1587,7 +1571,7 @@ function lists(){
   $('route').textContent='';
   stops2.forEach((s,n)=>{const li=el('li','',s.name+' '),b=el('button','','Remove');b.onclick=()=>{stops2.splice(n,1);store('hqRoute',stops2);lists()};li.append(b);$('route').append(li)});
 }
-const PRACTICE={'santa:hat':'Nigeria','santa:neck':'Samoa','santa:hand':'Italy','sled:paint':'Argentina','sled:hood':'Japan','sled:side':'China','sled:back':'Mexico','deer:hat':'Peru','deer:blanket':'Kenya'};
+const PRACTICE=Object.fromEntries(['Monaco','Peru','France','Argentina','China','Nigeria','Canada','Samoa'].map(c=>{const l=LOOKS.find(l=>l.country===c);return[l.slot,l.id]}));PRACTICE['deer:blanket']='Argentina 2';
 $('practice').onclick=()=>visit({name:'Practice friend',opened:Object.values(PRACTICE),worn:{...PRACTICE}});
 $('b-hq').onclick=()=>{lists();$('hqnote').textContent='';$('hq').showModal()};
 $('hqshut').onclick=()=>$('hq').close();$('b-home').onclick=goHome;
